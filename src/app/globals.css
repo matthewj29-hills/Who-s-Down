@@ -1,0 +1,77 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Deep ink + electric teal — reads “campus night mode” without going full dark UI */
+    --background: 42 35% 97%;
+    --foreground: 240 18% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 18% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 18% 12%;
+    --primary: 240 25% 15%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 45 25% 92%;
+    --secondary-foreground: 240 18% 12%;
+    --muted: 45 20% 93%;
+    --muted-foreground: 240 8% 38%;
+    --accent: 166 76% 42%;
+    --accent-foreground: 168 100% 97%;
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 45 18% 88%;
+    --input: 45 18% 90%;
+    --ring: 172 72% 38%;
+    --radius: 0.75rem;
+    --brand: 172 68% 42%;
+    --brand-muted: 168 35% 92%;
+    --accent-warm: 28 85% 55%;
+  }
+
+  .dark {
+    /* Rich dark mode */
+    --background: 230 25% 9%;
+    --foreground: 210 25% 94%;
+    --card: 234 36% 11%;
+    --card-foreground: 210 25% 94%;
+    --popover: 234 36% 11%;
+    --popover-foreground: 210 25% 94%;
+    --primary: 210 40% 98%;
+    --primary-foreground: 234 45% 18%;
+    --secondary: 234 28% 16%;
+    --secondary-foreground: 210 25% 94%;
+    --muted: 234 28% 16%;
+    --muted-foreground: 220 12% 65%;
+    --accent: 172 66% 45%;
+    --accent-foreground: 168 100% 97%;
+    --destructive: 0 63% 42%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 234 26% 18%;
+    --input: 234 26% 18%;
+    --ring: 172 66% 45%;
+    --brand: 172 66% 45%;
+    --brand-muted: 234 28% 16%;
+    --accent-warm: 28 85% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground antialiased;
+    background-image:
+      radial-gradient(ellipse 120% 70% at 0% 0%, hsl(var(--accent) / 0.1), transparent 45%),
+      radial-gradient(ellipse 90% 60% at 100% 10%, hsl(var(--accent-warm) / 0.08), transparent 40%),
+      radial-gradient(ellipse 100% 60% at 50% 100%, hsl(var(--accent) / 0.06), transparent 50%);
+    background-attachment: fixed;
+  }
+  .dark body {
+    background-image:
+      radial-gradient(ellipse 100% 50% at 0% 0%, hsl(var(--accent) / 0.15), transparent 50%),
+      radial-gradient(ellipse 80% 40% at 100% 0%, hsl(var(--accent) / 0.08), transparent 40%);
+  }
+}
